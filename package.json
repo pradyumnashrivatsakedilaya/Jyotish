@@ -1,0 +1,31 @@
+{
+  "name": "vivaha-hondanike",
+  "version": "0.1.0",
+  "private": true,
+  "description": "South Indian horoscope matching that runs entirely in the browser",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "review": "vite build --mode review --outDir dist-review && vite preview --outDir dist-review --port 4180",
+    "test": "vitest run",
+    "test:e2e": "vite build --outDir .cache/e2e --emptyOutDir && playwright test",
+    "typecheck": "tsc --noEmit",
+    "data:places": "node scripts/build-places.ts",
+    "data:golden": "node scripts/make-golden.ts",
+    "docs:glossary": "node scripts/build-glossary.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kannada": "5.3.1",
+    "astronomy-engine": "2.1.19",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
