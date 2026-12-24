@@ -59,13 +59,16 @@ function Header({ lang, onLang }: { lang: Lang; onLang: (lang: Lang) => void }) 
           <h1><T of={(w) => w.appName} /></h1>
           <p><T of={(w) => w.tagline} /></p>
         </div>
-        <div class="segments" role="radiogroup" aria-label={text((w) => w.language)}>
-          {LANGS.map((l) => (
-            <label key={l}>
-              <input type="radio" name="language" value={l} checked={lang === l} onChange={() => onLang(l)} />
-              <span lang={l === 'en' ? 'en' : 'kn'}>{LANG_NAMES[l]}</span>
-            </label>
-          ))}
+        <div class="corner">
+          <div class="segments" role="radiogroup" aria-label={text((w) => w.language)}>
+            {LANGS.map((l) => (
+              <label key={l}>
+                <input type="radio" name="language" value={l} checked={lang === l} onChange={() => onLang(l)} />
+                <span lang={l === 'en' ? 'en' : 'kn'}>{LANG_NAMES[l]}</span>
+              </label>
+            ))}
+          </div>
+          <p class="wish"><T of={(w) => <>{w.wish.text} <b>– {w.wish.from}</b></>} /></p>
         </div>
       </div>
     </header>
@@ -91,17 +94,19 @@ function Footer() {
 
 function PolicySwitch({ policy, onPolicy }: { policy: PariharaPolicy; onPolicy: (policy: PariharaPolicy) => void }) {
   return (
-    <fieldset class="wrap policy">
-      <legend><T of={(w) => w.policyTitle} /></legend>
-      <div class="segments">
-        {PARIHARA_POLICIES.map((p) => (
-          <label key={p}>
-            <input type="radio" name="policy" value={p} checked={policy === p} onChange={() => onPolicy(p)} />
-            <span><T of={(w) => w.policy[p]} /></span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div class="field-of-turmeric policy">
+      <fieldset class="wrap">
+        <legend><T of={(w) => w.policyTitle} /></legend>
+        <div class="segments">
+          {PARIHARA_POLICIES.map((p) => (
+            <label key={p}>
+              <input type="radio" name="policy" value={p} checked={policy === p} onChange={() => onPolicy(p)} />
+              <span><T of={(w) => w.policy[p]} /></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
   );
 }
 

@@ -92,8 +92,11 @@ input[type='checkbox'], .night input { flex: none; width: 22px; height: 22px; ma
 
 /* Page */
 .field-of-turmeric { background: var(--turmeric); }
-.field-of-turmeric small, .field-of-turmeric .en, .policy .en, button .en { color: inherit; }
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding-block: 20px; }
+.field-of-turmeric small, .field-of-turmeric .en, button .en { color: inherit; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 20px; }
+.corner { flex: 1 1 auto; display: grid; gap: 10px; }
+.wish { justify-self: end; text-align: end; font-size: calc(16rem / 17); line-height: 1.45; }
+.wish b { display: block; font-weight: 600; }
 .torana { height: 42px; margin-top: -2px; background: url('./torana.svg') center top / auto 42px repeat-x; }
 footer { margin-top: 64px; padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: calc(15rem / 17); color: var(--ink-soft); }
 footer p + p { margin-top: 8px; }
@@ -262,9 +265,9 @@ dialog::backdrop { background: rgb(43 26 18 / .55); }
 dialog > * + * { margin-top: 12px; }
 dialog .actions { padding: 0; }
 .warning { padding: 10px 14px; background: var(--turmeric-soft); border-radius: 6px; }
-.policy { padding-block: 16px 20px; background: var(--turmeric); max-width: none; }
-.policy > legend { float: left; width: 100%; margin-bottom: 6px; font-weight: 600; }
-.policy > legend + * { clear: both; }
+.policy { padding-block: 16px 20px; }
+.policy legend { float: left; width: 100%; margin-bottom: 6px; font-weight: 600; }
+.policy legend + * { clear: both; }
 
 @media screen and (max-width: 699px) {
   /* Eight kootas as blocks: name and points, then both values, then the sentence. */
@@ -294,6 +297,7 @@ dialog .actions { padding: 0; }
 }
 @media print, (min-width: 700px) {
   .wrap { padding-inline: 32px; }
+  .corner { justify-items: end; }
   h1 { font-size: calc(40rem / 17); }
   h2 { font-size: calc(30rem / 17); }
   .submit .primary { width: auto; justify-self: start; padding-inline: 48px; }

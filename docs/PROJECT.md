@@ -13,7 +13,7 @@ These files are kept up to date with the code:
 |---|---|
 | [README.md](../README.md) | Commands, where to change things, how to put the app online |
 | [RULES.md](RULES.md) | Every rule with its source, and what was decided where sources disagree |
-| [KANNADA_GLOSSARY.md](KANNADA_GLOSSARY.md) | All 432 Kannada texts beside the English ones |
+| [KANNADA_GLOSSARY.md](KANNADA_GLOSSARY.md) | All Kannada texts beside the English ones |
 | [PLACES.md](PLACES.md) | Where the place data comes from and what was corrected |
 
 ---

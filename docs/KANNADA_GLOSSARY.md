@@ -466,6 +466,8 @@ To change a text, edit `src/i18n/kn.ts` and run `npm run docs:glossary`.
 
 | English | ಕನ್ನಡ | Where |
 | --- | --- | --- |
+| Best wishes to both families | ಎರಡೂ ಕುಟುಂಬಗಳಿಗೆ ಶುಭ ಹಾರೈಕೆಗಳು | `wish.text` |
+| Shrivatsa Kedilaya | ಶ್ರೀವತ್ಸ ಕೆದಿಲಾಯ | `wish.from` |
 | What this report does not judge | ಈ ವರದಿಯಲ್ಲಿ ನೋಡದ ವಿಷಯಗಳು | `limits.title` |
 | Raman puts the length of life and the strength of the 7th and 8th houses before the koota score. This report does not look at them. Please ask an astrologer who can read both charts. | ಕೂಟಗಳ ಗುಣಕ್ಕಿಂತ ಮೊದಲು ಆಯುಷ್ಯವನ್ನೂ 7 ಮತ್ತು 8ನೇ ಮನೆಗಳ ಬಲವನ್ನೂ ನೋಡಬೇಕು ಎನ್ನುತ್ತಾರೆ ರಾಮನ್. ಈ ವರದಿ ಅವುಗಳನ್ನು ನೋಡುವುದಿಲ್ಲ. ಎರಡೂ ಜಾತಕಗಳನ್ನು ಓದಬಲ್ಲ ಜ್ಯೋತಿಷಿಗಳನ್ನು ಕೇಳಿ. | `limits.text` |
 | This is a traditional calculation, offered as guidance. It should not be the only basis for a decision about marriage. | ಇದು ಸಾಂಪ್ರದಾಯಿಕ ಲೆಕ್ಕಾಚಾರ, ಮಾರ್ಗದರ್ಶನಕ್ಕೆ ಮಾತ್ರ. ಮದುವೆಯ ನಿರ್ಧಾರಕ್ಕೆ ಇದೊಂದೇ ಆಧಾರವಾಗಬಾರದು. | `limits.decision` |

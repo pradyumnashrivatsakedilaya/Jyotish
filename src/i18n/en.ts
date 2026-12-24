@@ -231,6 +231,8 @@ export const en = {
   appName: 'Kundali Milan',
   tagline: 'Horoscope matching in the South Indian tradition',
   privacy: 'Everything is calculated on your device. Birth details are not sent anywhere.',
+  /** From the maker of the site. It says nothing about the match, so it suits every result. */
+  wish: { text: 'Best wishes to both families', from: 'Shrivatsa Kedilaya' },
   language: 'Language',
   bride: 'Bride',
   groom: 'Groom',

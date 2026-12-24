@@ -38,6 +38,24 @@ test('bride and groom are side by side from 700px, in equal halves, and one belo
   }
 });
 
+test('the best wishes stand at the right edge, on every screen and on paper', async ({ page }) => {
+  await page.goto('/');
+  const wish = page.locator('.wish');
+  const gap = () => page.locator('.top').evaluate((top) =>
+    top.getBoundingClientRect().right - parseFloat(getComputedStyle(top).paddingRight) - top.querySelector('.wish')!.getBoundingClientRect().right);
+  for (const width of [320, 390, 744, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(Math.abs(await gap()), `${width}px`).toBeLessThan(1);
+  }
+  await setLanguage(page, 'both');
+  await expect(wish.locator('[lang=kn]')).toHaveText('ಎರಡೂ ಕುಟುಂಬಗಳಿಗೆ ಶುಭ ಹಾರೈಕೆಗಳು – ಶ್ರೀವತ್ಸ ಕೆದಿಲಾಯ');
+  await expect(wish.locator('[lang=en]')).toHaveText('Best wishes to both families – Shrivatsa Kedilaya');
+  await page.goto(`/${SAMPLE}`);
+  await page.emulateMedia({ media: 'print' });
+  await expect(wish).toBeVisible();
+  expect(Math.abs(await gap()), 'print').toBeLessThan(1);
+});
+
 test('positions set by script are allowed by the security headers', async ({ page }) => {
   const problems = watch(page);
   await page.goto(`/${SAMPLE}`);
