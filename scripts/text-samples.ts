@@ -23,6 +23,7 @@ const BY_PATH: [RegExp, (w: Words) => unknown[]][] = [
   [/^report\.made$/, (w) => [`23 ${w.months[11]} 2026`]],
   [/^report\.score$/, () => ['19']],
   [/^report\.exceptions$/, () => [2]],
+  [/^report\.lowScore$/, () => ['15']],
   [/^report\.websites$/, (w) => ['20', [w.koota.vashya.short, w.koota.tara.short]]],
   [/^charts\.star$/, (w) => [w.nakshatra[0], 3]],
   [/^doshas\.rajjuSame$/, (w) => [w.rajju[0]]],
@@ -41,6 +42,7 @@ const BY_PATH: [RegExp, (w: Words) => unknown[]][] = [
   [/^accuracy\.changes$/, (w) => [[w.sensitive.lagna, w.sensitive.navamsaLagna]]],
   [/^accuracy\.range$/, () => ['19', '26']],
   [/^accuracy\.rangeSame$/, () => ['19']],
+  [/^accuracy\.result$/, (w) => [[w.verdict.fail]]],
   [/^positions\.ayanamsa$/, (w) => [w.ayanamsa.lahiri, '23°48′']],
 ];
 

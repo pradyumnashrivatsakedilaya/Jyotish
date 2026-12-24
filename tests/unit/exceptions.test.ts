@@ -9,7 +9,7 @@ import { extraKootas } from '../../src/rules/extraKootas.ts';
 import { scoreKootas } from '../../src/rules/kootas.ts';
 import { kujaDosha } from '../../src/rules/kujaDosha.ts';
 import { matchCharts } from '../../src/rules/match.ts';
-import { coupleExcuses, kujaExcuses } from '../../src/rules/parihara.ts';
+import { PARIHARA_POLICIES, coupleExcuses, kujaExcuses } from '../../src/rules/parihara.ts';
 
 const LORDS = 'Mars Venus Mercury Moon Sun Mercury Venus Mars Jupiter Saturn Saturn Jupiter'.split(' ');
 /** The only pairs that are friends both ways in Raman's table. */
@@ -81,26 +81,65 @@ const withMoon = (moon: number) => ({
   ...BASE, grahas: { ...BASE.grahas, chandra: { ...BASE.grahas.chandra, ...placeLongitude(moon) } },
 });
 
-describe('flags', () => {
-  it('are raised for exactly the right pairs', () => {
+/** Exceptions that only websites use, so they count for nothing when only Raman's own do. */
+const WEBSITES_ONLY = ['nadi.sameRashiOtherStar', 'nadi.sameStarOtherPada'];
+
+/** The animal of each star (p. 83) and the hostile pairs (p. 84). He prints "monkey and cat"; the tables have the sheep. */
+const ANIMALS = ('Horse Elephant Sheep Serpent Serpent Dog Cat Sheep Cat Rat Rat Cow Buffalo Tiger Buffalo Tiger Deer Deer '
+  + 'Dog Monkey Mongoose Monkey Lion Horse Lion Cow Elephant').split(' ');
+const HOSTILE = 'Cow–Tiger Elephant–Lion Buffalo–Horse Deer–Dog Mongoose–Serpent Monkey–Sheep Cat–Rat'.split(' ');
+/** The only lords that are enemies both ways in his table (p. 86). */
+const ENEMIES = ['Saturn Sun', 'Sun Venus'];
+/** These two ask for care but never fail a match. */
+const CAUTIONS = ['yoni', 'maitri'];
+
+describe('flags and the overall result', () => {
+  it('are right for every pair, whatever exceptions are allowed to do', () => {
+    const seen = new Set<string>();
     for (let i = 0; i < 108; i++) {
       for (let j = 0; j < 108; j++) {
         const [b, g] = [person(i), person(j)];
         const count = ((g.rashi - b.rashi + 12) % 12) + 1;
         const advisedAgainst = [1, 8, 14, 17, 18, 22, 23, 24].includes(b.star);
         const pair = [`${STARS[b.star]}–${STARS[g.star]}`, `${STARS[g.star]}–${STARS[b.star]}`];
+        const [bride, groom] = [withMoon((i + 0.5) * (10 / 3)), withMoon((j + 0.5) * (10 / 3))];
+        const { total } = matchCharts(bride, groom, { nowMs: 0 });
         const want = [
+          total < 18 && 'score',
           HUMOUR[b.star % 6] === HUMOUR[g.star % 6] && 'nadi',
           (count === 1 ? i === j || (b.star === g.star && advisedAgainst) : count < 7) && 'bhakoot',
           RAKSHASA.includes(b.star) && !RAKSHASA.includes(g.star) && 'gana',
           ROPE[b.star % 9] === ROPE[g.star % 9] && 'rajju',
           pair.some((p) => VEDHA.includes(p)) && 'vedha',
-        ].filter(Boolean);
-        const result = matchCharts(withMoon((i + 0.5) * (10 / 3)), withMoon((j + 0.5) * (10 / 3)), { nowMs: 0 });
-        const got = result.verdict.concerns.map((c) => c.id).filter((id) => !id.startsWith('kuja') && id !== 'dashaSandhi');
-        if (got.join() !== want.join()) throw new Error(`padas ${i}, ${j}: ${got} instead of ${want}`);
+          HOSTILE.includes([ANIMALS[b.star], ANIMALS[g.star]].sort().join('–')) && 'yoni',
+          ENEMIES.includes([b.lord, g.lord].sort().join(' ')) && 'maitri',
+        ].filter((id) => id !== false);
+        const exceptions: Record<string, string[]> = expected(b, g);
+        const excused = (id: string) => (exceptions[id] ?? []).length > 0;
+        const excusedByRaman = (id: string) => (exceptions[id] ?? []).some((e) => !WEBSITES_ONLY.includes(e));
+        for (const policy of PARIHARA_POLICIES) {
+          const { verdict } = matchCharts(bride, groom, { policy, nowMs: 0 });
+          const got = verdict.concerns.map((c) => c.id).filter((id) => !id.startsWith('kuja') && id !== 'dashaSandhi');
+          if (got.join() !== want.join()) throw new Error(`padas ${i}, ${j}: ${got} instead of ${want}`);
+          const standing = want.filter((id) => policy !== 'raman' || !excusedByRaman(id));
+          const failing = standing.filter((id) => !CAUTIONS.includes(id) && (policy !== 'graded' || !excused(id)));
+          // Neither chart has Kuja Dosha, so whatever else was found is Dasha Sandhi.
+          const caution = standing.length > 0 || verdict.concerns.length > want.length;
+          const overall = failing.length ? 'fail' : caution ? 'care' : 'pass';
+          const excusable = failing.length > 0 && failing.every(excused);
+          if (verdict.result !== overall || verdict.excusable !== excusable) {
+            throw new Error(`padas ${i}, ${j}, ${policy}: ${verdict.result}, ${verdict.excusable} instead of ${overall}, ${excusable}`);
+          }
+          seen.add(`${policy} ${overall}${excusable ? ' excusable' : ''}`);
+        }
       }
     }
+    // Every kind of result must occur, or the comparison proves nothing about it. An exception that only websites
+    // use never stands alone: it is then one star for both, which is Rajju Dosha as well.
+    expect([...seen].sort()).toEqual([
+      'graded care', 'graded fail', 'graded pass', 'raman care', 'raman fail', 'raman pass',
+      'strict care', 'strict fail', 'strict fail excusable', 'strict pass',
+    ]);
   });
 });
 

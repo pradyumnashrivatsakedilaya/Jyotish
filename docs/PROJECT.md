@@ -29,14 +29,35 @@ your computer.
 
 | Check | Result |
 |---|---|
-| Calculations, rules, places and texts | All 401 tests pass |
+| Calculations, rules, places and texts | All 407 tests pass |
 | Planet positions | They match 500 charts from Swiss Ephemeris and 70 positions from NASA JPL Horizons. The Moon is always within 10″. |
 | A published couple (Prokerala's sample report) | All eight koota scores are the same with the common method: 20/36. Raman's method gives 19/36. |
 | The whole app in the Chrome, Firefox and Safari engines | All tests pass. The PDF test runs only in Chrome's engine, because the test tool can't save PDFs in the other two. |
 | Privacy | No request contains birth details or goes to another server |
 | Offline | After one visit everything works without a connection, including village lists already used |
 | Accessibility | An automated scan of the form, the report and the share window found no problems |
-| Saved PDF | The test couple's report is 5 A4 pages in Kannada and 8 in both languages |
+| Saved PDF | The test couple's report is 6 A4 pages in Kannada and 8 in both languages |
+
+### Overall result
+
+Each report opens with one result, the reasons for it, and the checks that found no problem.
+
+| Result | When |
+|---|---|
+| **Fail** | The score is below 18, or there is Nadi, Bhakoot, Gana or Rajju Dosha, or Vedha |
+| **Pass, with cautions** | None of those, but there is Kuja Dosha, Dasha Sandhi within 6 months, hostile yonis or enemy rashi lords |
+| **Pass** | None of these |
+
+How often each result comes up in 20,000 simulated couples, for the three settings explained in the next part:
+
+| Setting | Pass | Pass, with cautions | Fail |
+|---|---|---|---|
+| Strict (current) | 3% | 24% | 73% |
+| Graded | 3% | 37% | 60% |
+| Raman's exceptions | 18% | 22% | 60% |
+
+On strict, 13% of all couples fail only because of doshas that have a valid exception. The report says so when
+that happens. What Raman says about each check is in [RULES.md](RULES.md#overall-result).
 
 ### Main decision: how strict?
 
@@ -44,41 +65,42 @@ The switch at the top of each report compares three settings on the same couple.
 
 | Setting | A dosha with a valid exception (parihara) |
 |---|---|
-| Strict (current) | Stays flagged. The exception appears only as a note. |
-| Graded | Stays listed, marked "Softened" |
+| Strict (current) | Stays flagged and can fail the match. The exception appears only as a note. |
+| Graded | Stays listed, marked "Softened", and is only a caution |
 | Raman's exceptions | Is marked "Cancelled" and no longer counts |
 
-How many couples still have each dosha flagged, out of 20,000 simulated couples:
+How many of the same 20,000 couples still have each dosha flagged:
 
 | Dosha | Strict | With Raman's exceptions |
 |---|---|---|
 | Kuja Dosha (either partner) | 81% | 36% |
-| Bhakoot | 43% | 28% |
-| Nadi | 33% | 14% |
-| Dasha Sandhi | 23% | 23% |
-| Gana | 23% | 8% |
+| Bhakoot | 42% | 27% |
+| Nadi | 34% | 14% |
+| Dasha Sandhi | 22% | 22% |
+| Gana | 22% | 8% |
 | Rajju | 21% | 21% |
-| Vedha | 3% | 3% |
+| Vedha | 4% | 4% |
 | **At least one of these** | **96%** | **77%** |
 
 The couples are random: grooms born 1988 to 1997, brides up to six years younger, any time of day, anywhere
-in India. In this sample, graded softened exactly the doshas that Raman's setting cancelled.
+in India. Graded softened the same doshas that Raman's setting cancelled, except in 1 couple of 900.
 
 **Recommendation: graded.** A warning that almost every couple gets tells a family very little. Graded shows
-which ones matter without hiding any.
+which ones matter without hiding any, and no match fails over a dosha that has a valid exception.
 
 The public version has no switch. It uses the setting in `DEFAULT_POLICY` in `src/rules/parihara.ts`.
 
 ### Please check
 
 1. **Known couples.** Enter two or three couples your astrologer has already matched. This is the best test
-   of the rules. Totals can differ from most websites because Raman scores some kootas differently, so the
-   report shows both totals.
+   of the rules and of the overall result. Totals can differ from most websites because Raman scores some
+   kootas differently, so the report shows both totals.
 2. **Kannada wording.** All texts are in [KANNADA_GLOSSARY.md](KANNADA_GLOSSARY.md). For the star names the
    app uses ಮಖ, ಪುಬ್ಬ and ಉತ್ತರ.
 3. **Dasha Sandhi range.** The app looks 50 years ahead, so the test couple is flagged for a change in 2071.
    Would you prefer a shorter range?
-4. **Shukra–Aditya Sandhi.** No source was found for this name. Does your family use it?
+4. **What should fail a match?** Kuja Dosha and Dasha Sandhi are only cautions. So are hostile yonis and enemy
+   rashi lords, although Raman says to avoid both. Would your astrologer refuse a match over any of these?
 5. **Raman's book.** The 1948 scan lacks pages 78–81 and 94–97. Tara, Mahendra, Stree Deergha, the same-star
    lists and parts of Gana and Nadi follow VedAstro's summary of the book instead. If you own a copy, please
    compare those pages.
@@ -101,7 +123,9 @@ After your changes, the app goes on Cloudflare Pages with your own login. Nothin
 | Topic | Before coding | Finished app |
 |---|---|---|
 | Graded setting | The first question to you described it as: widely agreed exceptions cancel a dosha, Raman's broader ones reduce it | Simpler: any valid exception softens the dosha, and none cancels it |
-| Medium result | 18 to 24 points | 18 to 24½, because half points exist |
+| Overall result | Low, medium or good from the score. Any active dosha changed the summary to "discuss with an astrologer". | The report opens with pass, pass with cautions or fail, and the reasons. Added at your request. |
+| Medium score | 18 to 24 points | 18 to 24½, because half points exist |
+| Shukra–Aditya Sandhi | No source found for the name | Found: puja services in Karnataka offer a shanti under this name |
 | Rashi (Bhakoot) exceptions | Same lord or friendly lords | One more, from VedAstro: a shared star Raman advises against, when the padas differ |
 | Note on the Navamsa Lagna | On the D9 chart | In the section "If the birth time is 5 minutes off" |
 | Towns | About 7,400, 73 KB | 7,459, 114 KB including Kannada names |

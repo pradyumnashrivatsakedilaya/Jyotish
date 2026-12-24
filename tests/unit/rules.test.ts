@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeChart } from '../../src/engine/chart.ts';
+import { type Chart, computeChart } from '../../src/engine/chart.ts';
 import type { VisibleGraha } from '../../src/engine/ephemeris.ts';
 import { sensitivity } from '../../src/engine/sensitivity.ts';
 import { DASHA_YEAR_MS, DAY_MS, type DashaPeriod } from '../../src/engine/dasha.ts';
@@ -8,8 +8,10 @@ import { dashaChanges, dashaSandhi, namedJunction } from '../../src/rules/dashaS
 import { extraKootas } from '../../src/rules/extraKootas.ts';
 import { KOOTAS, KOOTA_MAX, type KootaId, maitriPoints, scoreKootas } from '../../src/rules/kootas.ts';
 import { kujaDosha, kujaStatus } from '../../src/rules/kujaDosha.ts';
-import { matchCharts, totalPoints, totalRange } from '../../src/rules/match.ts';
-import { EXCUSE_SOURCE, applyPolicy, coupleExcuses } from '../../src/rules/parihara.ts';
+import { type MatchOptions, matchCharts, possibleResults, totalPoints, totalRange } from '../../src/rules/match.ts';
+import {
+  type DoshaState, EXCUSE_SOURCE, type ExcuseId, PARIHARA_POLICIES, type PariharaPolicy, applyPolicy, coupleExcuses,
+} from '../../src/rules/parihara.ts';
 import { commonVashyaGroup } from '../../src/rules/tables/common.ts';
 import {
   RAMAN_VARNA, RAMAN_VASHYA, SHARED_STAR_APPROVED, SHARED_STAR_REJECTED,
@@ -17,7 +19,7 @@ import {
 import {
   GANA, VEDHA_PAIRS, YONI, nadiOfPada, nadiOfStar, rajjuOf, yoniPoints,
 } from '../../src/rules/tables/shared.ts';
-import { bandOf } from '../../src/rules/verdict.ts';
+import { type Concern, type ConcernId, type Verdict, bandOf, judge } from '../../src/rules/verdict.ts';
 
 const PLACE = [9.93988, 76.2602] as const;
 const bride = computeChart(Date.parse('1970-01-15T02:30:00Z'), ...PLACE);
@@ -33,6 +35,7 @@ const points = (b: Placement, g: Placement) =>
 const sum = (b: Placement, g: Placement, key: 'points' | 'common') =>
   scoreKootas(b, g).reduce((t, k) => t + k[key], 0);
 const excusesFor = (b: Placement, g: Placement) => coupleExcuses(b, g, scoreKootas(b, g), extraKootas(b, g));
+const checksOf = (v: Verdict) => Object.fromEntries(v.checks.map((c) => [c.id, c.result]));
 
 describe('worked couple: Prokerala\'s sample report', () => {
   const result = matchCharts(bride, groom, { nowMs: NOW });
@@ -62,9 +65,13 @@ describe('worked couple: Prokerala\'s sample report', () => {
     expect(result.kuja.bride.present).toBe(false);
     expect(result.kuja.groom.present).toBe(true);
   });
-  it('lists what to discuss', () => {
-    expect(result.verdict.concerns.map((c) => c.id)).toEqual(expect.arrayContaining(['bhakoot', 'rajju', 'kujaGroom']));
-    expect(result.verdict.discuss).toBe(true);
+  it('fails on Bhakoot and Rajju, with a caution for the groom\'s Kuja Dosha', () => {
+    expect(result.verdict.concerns.map((c) => c.id)).toEqual(['bhakoot', 'rajju', 'kujaGroom']);
+    expect(checksOf(result.verdict)).toEqual({
+      score: 'pass', nadi: 'pass', bhakoot: 'fail', gana: 'pass', rajju: 'fail', vedha: 'pass', kuja: 'care', dashaSandhi: 'pass',
+      yoni: 'pass', maitri: 'pass',
+    });
+    expect(result.verdict.result).toBe('fail');
   });
 });
 
@@ -292,21 +299,65 @@ describe('policy', () => {
     const totals = (['strict', 'graded', 'raman'] as const).map((policy) => matchCharts(bride, groom, { policy, nowMs: NOW }).total);
     expect(new Set(totals).size).toBe(1);
   });
-  it('leaves nothing to discuss only when every dosha is cancelled', () => {
-    // Same Nadi and nothing else. Raman's own exceptions apply: rashi and Rajju are good, and the Nadis differ by pada.
-    const [b, g] = ['1995-05-26T00:00:00Z', '1996-02-20T07:35:00Z'].map((utc) => computeChart(Date.parse(utc), 12.3, 76.65));
-    const verdict = (policy: 'strict' | 'graded' | 'raman') => matchCharts(b, g, { policy, nowMs: NOW }).verdict;
-    expect(verdict('strict').concerns.map((c) => c.id)).toEqual(['nadi']);
-    expect([verdict('strict').discuss, verdict('graded').discuss, verdict('raman').discuss]).toEqual([true, true, false]);
+  it('decides what an exception does to the overall result', () => {
+    // 22 points, same Nadi and nothing else. Two of Raman's own exceptions apply: rashi and Rajju are good, and the
+    // Nadis differ by pada.
+    const [b, g] = ['1994-12-24T23:30:00Z', '1992-09-20T18:40:00Z'].map((utc) => computeChart(Date.parse(utc), 12.3, 76.65));
+    const verdict = (policy: PariharaPolicy) => matchCharts(b, g, { policy, nowMs: NOW }).verdict;
+    expect(PARIHARA_POLICIES).toEqual(['strict', 'graded', 'raman']);
+    expect(PARIHARA_POLICIES.map((p) => verdict(p).concerns.map((c) => c.id))).toEqual([['nadi'], ['nadi'], ['nadi']]);
+    expect(PARIHARA_POLICIES.map((p) => verdict(p).result)).toEqual(['fail', 'care', 'pass']);
+    // Only the strict failure needs the note that an exception exists.
+    expect(PARIHARA_POLICIES.map((p) => verdict(p).excusable)).toEqual([true, false, false]);
   });
   it('is strict unless told otherwise', () => {
     expect(matchCharts(bride, groom, { nowMs: NOW }).verdict.concerns.every((c) => c.state === 'active')).toBe(true);
   });
 });
 
-describe('verdict', () => {
-  it('uses 18 and 25', () => {
+describe('overall result', () => {
+  const concern = (id: ConcernId, state: DoshaState = 'active', excuses: ExcuseId[] = []): Concern => ({ id, state, excuses });
+  const DECISIVE: ConcernId[] = ['score', 'nadi', 'bhakoot', 'gana', 'rajju', 'vedha'];
+  const CAUTIONS: ConcernId[] = ['kujaBride', 'kujaGroom', 'dashaSandhi', 'yoni', 'maitri'];
+  const of = (...concerns: Concern[]) => judge(30, concerns).result;
+
+  it('calls the score low, medium or good at 18 and 25', () => {
     expect([0, 17.5, 18, 24.5, 25, 36].map(bandOf)).toEqual(['low', 'low', 'medium', 'medium', 'good', 'good']);
+  });
+  it('fails on a low score and on any dosha between the two Moons', () => {
+    for (const id of DECISIVE) {
+      expect(of(concern(id)), id).toBe('fail');
+      expect(of(concern(id), ...CAUTIONS.map((c) => concern(c))), id).toBe('fail');
+    }
+  });
+  it('never fails on Kuja Dosha, Dasha Sandhi, hostile yonis or enemy lords, alone or together', () => {
+    for (const id of CAUTIONS) expect(of(concern(id)), id).toBe('care');
+    expect(of(...CAUTIONS.map((id) => concern(id)))).toBe('care');
+  });
+  it('takes a softened dosha as a caution and a cancelled one as no problem', () => {
+    for (const id of [...DECISIVE, ...CAUTIONS]) {
+      expect([of(concern(id, 'softened')), of(concern(id, 'cancelled'))], id).toEqual(['care', 'pass']);
+    }
+    expect(of(concern('nadi', 'cancelled'), concern('rajju'))).toBe('fail');
+  });
+  it('passes when nothing was found, and always names every check', () => {
+    const clear = judge(30, []);
+    expect(checksOf(clear)).toEqual({
+      score: 'pass', nadi: 'pass', bhakoot: 'pass', gana: 'pass', rajju: 'pass', vedha: 'pass', kuja: 'pass', dashaSandhi: 'pass',
+      yoni: 'pass', maitri: 'pass',
+    });
+    expect([clear.result, clear.excusable]).toEqual(['pass', false]);
+    // Kuja Dosha is one check, as bad as the partner who has more of it.
+    expect(checksOf(judge(30, [concern('kujaBride', 'cancelled'), concern('kujaGroom')])).kuja).toBe('care');
+  });
+  it('mentions exceptions only when every dosha that fails the match has one', () => {
+    const excused = (id: ConcernId) => concern(id, 'active', ['nadi.sameLord']);
+    const excusable = (...concerns: Concern[]) => judge(30, concerns).excusable;
+    expect(excusable(excused('nadi'))).toBe(true);
+    expect(excusable(excused('nadi'), excused('bhakoot'), concern('kujaGroom'))).toBe(true);
+    expect(excusable(excused('nadi'), concern('rajju'))).toBe(false);
+    expect(excusable(excused('nadi'), concern('score'))).toBe(false);
+    expect(excusable(excused('kujaGroom'))).toBe(false); // does not fail, so there is nothing to excuse
   });
 });
 
@@ -367,5 +418,21 @@ describe('birth-time sensitivity', () => {
     expect(min).toBeLessThan(max);
     expect(totalPoints(edge, groom)).toBeGreaterThanOrEqual(min);
     expect(totalPoints(edge, groom)).toBeLessThanOrEqual(max);
+  });
+  it('gives the overall results a small error could produce, worst first', () => {
+    const results = (b: Chart, g: Chart, how: MatchOptions = {}) =>
+      possibleResults(b, sensitivity(b, options), g, sensitivity(g, options), { nowMs: NOW, ...how });
+    const at = (birth: string, lat: number, lon: number) => computeChart(Date.parse(birth), lat, lon);
+    expect(results(bride, groom)).toEqual(['fail']);
+    // The groom's Kuja Dosha comes from the Lagna, which is about to change.
+    const edge = [at('1998-11-14T22:43:00+05:30', 15.365, 75.124), at('1992-08-22T14:10:00+05:30', 12.298, 76.639)] as const;
+    expect(matchCharts(...edge, { nowMs: NOW }).verdict.result).toBe('care');
+    expect(results(...edge)).toEqual(['care', 'pass']);
+    // The same Nadi and an exception: it depends on the policy.
+    const nadi = [at('1994-12-24T23:30:00Z', 12.3, 76.65), at('1992-09-20T18:40:00Z', 12.3, 76.65)] as const;
+    expect(PARIHARA_POLICIES.map((policy) => results(...nadi, { policy }))).toEqual([['fail'], ['care'], ['pass']]);
+    // Nothing but Dasha Sandhi in 2027 and 2062: it depends on the day.
+    const sandhi = [at('1998-12-01T08:30:00+05:30', 15.365, 75.124), at('1992-06-18T17:19:00+05:30', 12.972, 77.594)] as const;
+    expect([results(...sandhi), results(...sandhi, { nowMs: Date.UTC(2063, 0, 1) })]).toEqual([['care'], ['pass']]);
   });
 });

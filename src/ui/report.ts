@@ -2,8 +2,9 @@
 import { type Chart, computeChart } from '../engine/chart.ts';
 import { type Sensitivity, sensitivity } from '../engine/sensitivity.ts';
 import { toUtcMs } from '../engine/time.ts';
-import { type MatchResult, matchCharts, totalRange } from '../rules/match.ts';
+import { type MatchResult, matchCharts, possibleResults, totalRange } from '../rules/match.ts';
 import type { PariharaPolicy } from '../rules/parihara.ts';
+import type { Result } from '../rules/verdict.ts';
 import type { Couple } from '../share/link.ts';
 import type { Birth } from './birth.ts';
 
@@ -19,6 +20,8 @@ export interface Report {
   groom: Person;
   match: MatchResult;
   range: { min: number; max: number };
+  /** Overall results that a birth time a few minutes off could give instead. */
+  otherResults: Result[];
   couple: Couple;
   policy: PariharaPolicy;
   nowMs: number;
@@ -31,9 +34,11 @@ export function makeReport(couple: Couple, policy: PariharaPolicy, nowMs: number
     return { birth, chart, shifts: sensitivity(chart, couple.options) };
   };
   const [bride, groom] = [person(couple.bride), person(couple.groom)];
+  const match = matchCharts(bride.chart, groom.chart, { policy, nowMs });
+  const charts = [bride.chart, bride.shifts, groom.chart, groom.shifts] as const;
   return {
-    bride, groom, couple, policy, nowMs,
-    match: matchCharts(bride.chart, groom.chart, { policy, nowMs }),
-    range: totalRange(bride.chart, bride.shifts, groom.chart, groom.shifts),
+    bride, groom, couple, policy, nowMs, match,
+    range: totalRange(...charts),
+    otherResults: possibleResults(...charts, { policy, nowMs }).filter((r) => r !== match.verdict.result),
   };
 }

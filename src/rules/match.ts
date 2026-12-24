@@ -10,7 +10,7 @@ import {
   type CoupleExcuses, type ExcuseId, type PariharaPolicy, DEFAULT_POLICY, applyPolicy, coupleExcuses,
   kujaExcuses,
 } from './parihara.ts';
-import { type Concern, type ConcernId, type Verdict, bandOf } from './verdict.ts';
+import { type Concern, type ConcernId, PASS_MARK, RESULTS, type Result, type Verdict, judge } from './verdict.ts';
 
 export interface MatchResult {
   kootas: KootaResult[];
@@ -40,13 +40,26 @@ const sum = (list: readonly KootaResult[], pick: (k: KootaResult) => number) =>
 export const totalPoints = (bride: Chart, groom: Chart): number =>
   sum(scoreKootas(bride.grahas.chandra, groom.grahas.chandra), (k) => k.points);
 
-/** Lowest and highest total if either birth time is off by the margin that was tried. */
+/** Both charts as they are, and as they would be if either birth time were off by the margin that was tried. */
+function shiftedPairs(bride: Chart, brideShifts: Sensitivity, groom: Chart, groomShifts: Sensitivity) {
+  const all = (chart: Chart, s: Sensitivity) => [chart, ...s.shifted.map((x) => x.chart)];
+  return all(bride, brideShifts).flatMap((b) => all(groom, groomShifts).map((g) => [b, g] as const));
+}
+
+/** Lowest and highest total such an error could give. */
 export function totalRange(
   bride: Chart, brideShifts: Sensitivity, groom: Chart, groomShifts: Sensitivity,
 ): { min: number; max: number } {
-  const all = (chart: Chart, s: Sensitivity) => [chart, ...s.shifted.map((x) => x.chart)];
-  const totals = all(bride, brideShifts).flatMap((b) => all(groom, groomShifts).map((g) => totalPoints(b, g)));
+  const totals = shiftedPairs(bride, brideShifts, groom, groomShifts).map(([b, g]) => totalPoints(b, g));
   return { min: Math.min(...totals), max: Math.max(...totals) };
+}
+
+/** Every overall result such an error could give. */
+export function possibleResults(
+  bride: Chart, brideShifts: Sensitivity, groom: Chart, groomShifts: Sensitivity, options: MatchOptions = {},
+): Result[] {
+  const found = shiftedPairs(bride, brideShifts, groom, groomShifts).map(([b, g]) => matchCharts(b, g, options).verdict.result);
+  return RESULTS.filter((r) => found.includes(r));
 }
 
 export function matchCharts(bride: Chart, groom: Chart, options: MatchOptions = {}): MatchResult {
@@ -66,6 +79,7 @@ export function matchCharts(bride: Chart, groom: Chart, options: MatchOptions = 
     if (found) concerns.push({ id, excuses: list, state: applyPolicy(list, policy) });
   };
   const outcome = Object.fromEntries(kootas.map((k) => [k.id, k.outcome]));
+  add(total < PASS_MARK, 'score');
   add(outcome.nadi !== 'nadi.good', 'nadi', excuses.nadi);
   add(kootas.some((k) => k.id === 'bhakoot' && k.points === 0), 'bhakoot', excuses.bhakoot);
   add(outcome.gana === 'gana.rakshasaBride', 'gana', excuses.gana);
@@ -74,6 +88,8 @@ export function matchCharts(bride: Chart, groom: Chart, options: MatchOptions = 
   add(kuja.bride.present, 'kujaBride', kujaExcuses(kuja.bride, kuja.groom));
   add(kuja.groom.present, 'kujaGroom', kujaExcuses(kuja.groom, kuja.bride));
   add(sandhi.some((s) => s.level === 'close'), 'dashaSandhi');
+  add(outcome.yoni === 'yoni.hostile', 'yoni');
+  add(outcome.maitri === 'maitri.enemies', 'maitri', excuses.maitri);
 
   return {
     kootas,
@@ -85,6 +101,6 @@ export function matchCharts(bride: Chart, groom: Chart, options: MatchOptions = 
     dasha: { bride: dashaBride, groom: dashaGroom, sandhi },
     sharedStar: sharedStar(b, g),
     brideStarFirst: b.rashi === g.rashi && b.nakshatra < g.nakshatra,
-    verdict: { band: bandOf(total), concerns, discuss: concerns.some((c) => c.state !== 'cancelled') },
+    verdict: judge(total, concerns),
   };
 }

@@ -8,7 +8,7 @@ const SECTIONS: [string, RegExp][] = [
   ['Names and terms', /^(appName|tagline|privacy|language|bride|groom|list|ordinal|rashi|nakshatra|graha|lagna|varna|yoni|gana|nadi|rajju)/],
   ['Dates and times', /^(months|weekdays|clockText|duration|days)/],
   ['Form', /^(form|birthError|clockNotice|place|settings|ayanamsa|node|linkError)/],
-  ['Summary', /^(report|band|summary|concern|state)/],
+  ['Summary', /^(report|verdict|band|concern|state)/],
   ['Charts and positions', /^(charts|positions|accuracy|sensitive)/],
   ['Kootas', /^(kootas|koota|outcome)/],
   ['Doshas', /^(doshas|excuse|source|policy|streeDeergha|sharedStar)/],

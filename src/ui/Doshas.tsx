@@ -5,7 +5,7 @@ import { KUJA_REFERENCES } from '../rules/kujaDosha.ts';
 import { EXCUSE_SOURCE, type ExcuseId } from '../rules/parihara.ts';
 import type { ConcernId } from '../rules/verdict.ts';
 import { kootaFacts } from './KootaTable.tsx';
-import { Mark, type MarkKind } from './Mark.tsx';
+import { Mark, type MarkKind, markOf } from './Mark.tsx';
 import { T } from './lang.tsx';
 import type { Report } from './report.ts';
 
@@ -47,11 +47,12 @@ export function DoshaList({ report }: { report: Report }) {
   const star = bride.chart.grahas.chandra.nakshatra;
   const outcomeOf = (id: 'nadi' | 'bhakoot' | 'gana' | 'maitri') => match.kootas.find((k) => k.id === id)!.outcome;
   const concern = (id: ConcernId) => match.verdict.concerns.find((c) => c.id === id);
+  const enemyLords = concern('maitri');
   /** A dosha is either in the list of concerns or absent. */
   const state = (id: ConcernId): Pick<CheckProps, 'mark' | 'status'> => {
     const found = concern(id);
     if (!found) return { mark: 'good', status: (w) => w.doshas.none };
-    return { mark: found.state === 'active' ? 'flag' : 'plain', status: (w) => w.state[found.state] };
+    return { mark: markOf(found), status: (w) => w.state[found.state] };
   };
 
   return (
@@ -90,7 +91,10 @@ export function DoshaList({ report }: { report: Report }) {
           <Excuses list={excuses.streeDeergha} />
         </Check>
         {excuses.maitri.length > 0 && (
-          <Check name={(w) => w.koota.maitri.name} mark="plain" status={(w) => w.doshas.notFavourable}>
+          <Check
+            name={(w) => w.koota.maitri.name} mark={enemyLords ? markOf(enemyLords) : 'plain'}
+            status={(w) => w.doshas.notFavourable}
+          >
             <p><T of={(w) => w.outcome[outcomeOf('maitri')](facts)} /></p>
             <Excuses list={excuses.maitri} />
           </Check>
@@ -137,7 +141,7 @@ export function KujaDosha({ report: { match } }: { report: Report }) {
                 const { house, status } = match.kuja[who].points[i];
                 return (
                   <td key={who} class={status === 'dosha' ? 'flagged' : undefined}>
-                    <Mark kind={status === 'dosha' ? 'flag' : 'good'} />
+                    <Mark kind={status === 'dosha' ? 'care' : 'good'} />
                     <span><T of={(w) => w.kujaStatus[status](house, w.rashi[match.kuja[who].rashi])} /></span>
                   </td>
                 );

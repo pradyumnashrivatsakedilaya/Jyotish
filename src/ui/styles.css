@@ -145,10 +145,25 @@ select.quiet {
 
 /* First screen of the report */
 .hero { display: grid; gap: 24px; padding-block: 4px 20px; }
+.verdict { display: grid; gap: 16px 48px; margin-top: -10px; padding: 18px 16px 20px; border-radius: 8px; background: var(--paper); }
+.verdict h3 { font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
+.verdict p { line-height: 1.5; text-wrap: pretty; }
+.verdict .hint { margin-top: 6px; }
+.verdict .result { margin-block: 2px 8px; font-size: clamp(calc(29rem / 17), 9.5vw, calc(38rem / 17)); font-weight: 800; line-height: 1.2; color: var(--leaf); }
+.verdict .result.fail { color: var(--kumkum); }
+.result small { display: inline-block; font-size: .55em; font-weight: 700; line-height: 1.35; color: inherit; }
+.result .en { font-size: .6em; font-weight: 700; }
+.result .en small { font-size: .9em; }
+.verdict dl { display: grid; gap: 10px; }
+.verdict dt { display: grid; grid-template-columns: calc(16rem / 17) 1fr; gap: 10px; font-weight: 700; line-height: 1.4; }
+.verdict dt .mark { justify-self: center; margin-top: 2px; }
+.verdict dt .mark.good { margin-top: 5px; }
+.verdict dd { padding-left: calc(16rem / 17 + 10px); line-height: 1.45; }
+.verdict .link { margin-top: 14px; font-size: calc(15rem / 17); font-weight: 400; }
 .hero .couple { gap: 16px; }
 .who { font-size: calc(16rem / 17); line-height: 1.5; }
-.total { font-size: calc(96rem / 17); font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.total small { font-size: calc(32rem / 17); font-weight: 600; letter-spacing: 0; }
+.total { font-size: calc(72rem / 17); font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.total small { font-size: calc(26rem / 17); font-weight: 600; letter-spacing: 0; }
 .band b { font-size: calc(24rem / 17); }
 .websites { margin-top: 8px; font-size: calc(15rem / 17); line-height: 1.5; }
 .staircase { display: flex; justify-content: space-between; gap: 2px; max-width: 400px; }
@@ -179,12 +194,13 @@ nav ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 nav button.link { min-height: 40px; }
 
 .mark { display: inline-block; flex: none; }
-.mark.flag { width: 9px; height: 21px; background: var(--kumkum); border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; }
-.mark.good { width: 15px; height: 15px; background: var(--leaf); border-radius: 0 90% 0 90%; }
-.mark.plain { width: 12px; height: 12px; border: 2px solid var(--edge); border-radius: 50%; }
+.mark.flag, .mark.care { width: calc(9rem / 17); height: calc(21rem / 17); border: 2px solid var(--kumkum); border-radius: 50% 50% 50% 50% / 78% 78% 22% 22%; }
+.mark.flag { background: var(--kumkum); }
+.mark.good { width: calc(15rem / 17); height: calc(15rem / 17); background: var(--leaf); border-radius: 0 90% 0 90%; }
+.mark.plain { width: calc(12rem / 17); height: calc(12rem / 17); border: 2px solid var(--edge); border-radius: 50%; }
 
 .concerns ul, .checks { display: grid; column-gap: 48px; }
-.concerns li, .checks > li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); }
+.concerns li, .checks > li { display: grid; grid-template-columns: calc(16rem / 17) 1fr; gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); }
 .concerns li > .mark, .checks > li > .mark { justify-self: center; margin-top: 5px; }
 .concerns li button { font-size: calc(19rem / 17); font-weight: 700; }
 .concerns li p, .checks p { font-size: calc(16rem / 17); }
@@ -222,7 +238,7 @@ th small { display: block; }
 .kootas td small { display: none; }
 .dates .now { background: var(--turmeric-soft); }
 .kuja td > .mark { margin-right: 8px; }
-.kuja td > .mark.flag { margin-bottom: -5px; }
+.kuja td > .mark.care { margin-bottom: calc(-5rem / 17); }
 .kuja-excuses { margin-top: 16px; }
 blockquote { margin-top: 20px; font-size: calc(19rem / 17); }
 blockquote footer { all: unset; display: block; font-size: calc(15rem / 17); color: var(--ink-soft); }
@@ -306,7 +322,8 @@ dialog .actions { padding: 0; }
   .couple > :first-child { padding-right: var(--gutter); }
   .couple > :last-child { padding-left: var(--gutter); border-left: 1px solid var(--line); }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; align-items: end; }
-  .hero h2, .hero .couple { grid-column: 1 / -1; }
+  .hero h2, .verdict, .hero .couple { grid-column: 1 / -1; }
+  .verdict { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 22px 28px 24px; }
   .hero .couple { gap: 32px; }
   .hero .couple > div { padding: 0; border: 0; }
   .concerns ul, .checks, .balance { grid-template-columns: 1fr 1fr; }
@@ -318,7 +335,9 @@ dialog .actions { padding: 0; }
   .couple { --gutter: 40px; }
   .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 380px; gap: 8px 48px; }
   .hero .couple { grid-column: auto; grid-template-columns: 1fr; gap: 16px; align-self: start; }
-  .total { font-size: calc(128rem / 17); }
+  .verdict { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); margin-block: 4px 16px; }
+  .verdict .result { font-size: calc(54rem / 17); }
+  .total { font-size: calc(80rem / 17); }
   .staircase { max-width: none; }
   .staircase > div { gap: 6px; }
   .staircase i { width: 17px; height: 22px; }
@@ -337,13 +356,20 @@ dialog .actions { padding: 0; }
   .top { padding-block: 0 8px; }
   h1 { font-size: 1.4rem; }
   .hero { grid-template-columns: 1fr 1fr 250px; gap: 8px 24px; padding: 8px 0 0; border-top: 2px solid var(--ink); }
-  .total { font-size: 6rem; }
+  .verdict { gap: 0 24px; margin-block: 2px 10px; padding: 10px 14px 12px; border: 1.5px solid var(--ink); }
+  .verdict .result { margin-bottom: 4px; font-size: 2.6rem; }
+  .verdict dl { gap: 5px; }
+  .verdict .link { display: none; }
+  .who { line-height: 1.4; }
+  .total { font-size: 4rem; }
   .staircase i { width: 11px; height: 14px; border-width: 1.5px; }
+  .mark.flag, .mark.care, .mark.plain { border-width: 1.5px; }
   .report > *, .report > :first-child { margin-top: 20px; }
   .report section > h2 { padding-top: 10px; }
   .report section > h3 { margin-top: 18px; }
   .couple { --gutter: 16px; }
   .chart { max-width: 262px; }
+  .concerns li, .checks > li { padding-block: 10px; }
   .concerns button.link { text-decoration: none; }
   th, td { padding-block: 5px; }
   .positions { font-size: calc(15rem / 17); }

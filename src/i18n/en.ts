@@ -11,7 +11,7 @@ import type { ExtraKootas } from '../rules/extraKootas.ts';
 import type { KootaId, KootaOutcome, SharedStar } from '../rules/kootas.ts';
 import type { KujaPoint, KujaReference } from '../rules/kujaDosha.ts';
 import type { DoshaState, ExcuseId, PariharaPolicy, RuleSource } from '../rules/parihara.ts';
-import type { Band, ConcernId } from '../rules/verdict.ts';
+import type { Band, ConcernId, Result } from '../rules/verdict.ts';
 import type { BirthError, ClockNotice } from '../ui/birth.ts';
 import type { LinkError } from '../share/link.ts';
 
@@ -70,13 +70,13 @@ const outcome: Record<KootaOutcome, (f: KootaFacts) => string> = {
   'yoni.friendly': () => 'The two animals are friendly.',
   'yoni.neutral': () => 'The two animals are neutral to each other.',
   'yoni.unfriendly': () => 'The two animals do not get along well.',
-  'yoni.hostile': () => 'The two animals are natural enemies.',
+  'yoni.hostile': () => 'The two animals are natural enemies. Raman says to avoid this.',
   'maitri.sameLord': () => 'Both rashis have the same lord. The best match.',
   'maitri.friends': () => 'The two lords are friends. The best match.',
   'maitri.passable': () => 'One lord is a friend, the other neutral. Acceptable.',
   'maitri.neutral': () => 'The two lords are neutral to each other.',
   'maitri.strained': () => 'One of the lords sees the other as an enemy.',
-  'maitri.enemies': () => 'The two lords are enemies.',
+  'maitri.enemies': () => 'The two lords are enemies. Raman says to avoid this.',
   'gana.same': () => 'Both have the same gana. The best match.',
   'gana.compatible': () => 'Deva and Manushya ganas go well together.',
   'gana.rakshasaGroom': () => 'Only the groom has Rakshasa gana. The points are low, but Raman finds it acceptable.',
@@ -122,14 +122,17 @@ const source: Record<RuleSource, string> = {
 };
 
 const concern: Record<ConcernId, string> = {
+  score: 'Score below 18',
   nadi: 'Nadi Dosha',
   bhakoot: 'Bhakoot Dosha',
   gana: 'Gana Dosha',
   rajju: 'Rajju Dosha',
   vedha: 'Vedha',
-  kujaBride: 'Kuja Dosha, bride',
-  kujaGroom: 'Kuja Dosha, groom',
+  kujaBride: 'Kuja Dosha (bride)',
+  kujaGroom: 'Kuja Dosha (groom)',
   dashaSandhi: 'Dasha Sandhi',
+  yoni: 'Yoni',
+  maitri: 'Graha Maitri',
 };
 
 const state: Record<DoshaState, string> = { active: 'Present', softened: 'Softened', cancelled: 'Cancelled' };
@@ -168,19 +171,13 @@ const band: Record<Band, { word: string; range: string }> = {
   medium: { word: 'Medium', range: '18 or more' },
   good: { word: 'Good', range: '25 or more' },
 };
-const summary: Record<Band, { clear: string; flagged: string }> = {
-  good: {
-    clear: 'The kootas match well and no dosha is flagged.',
-    flagged: 'The kootas match well, but some points need a talk with an astrologer.',
-  },
-  medium: {
-    clear: 'The score is acceptable and no dosha is flagged.',
-    flagged: 'The score is acceptable, but some points need a talk with an astrologer.',
-  },
-  low: {
-    clear: 'The score is below 18, the usual minimum. No dosha is flagged.',
-    flagged: 'The score is below 18, the usual minimum, and some points need a talk with an astrologer.',
-  },
+/** In front of a list of checks, and beside a single one. */
+const effect: Record<Result, string> = { fail: 'Fails the match', care: 'Caution', pass: 'No problem' };
+const advice: Record<Result | 'excusable', string> = {
+  fail: 'Ask an astrologer before deciding. Raman says that no horoscope should be rejected until it has been examined from every astrological angle.',
+  excusable: 'Every dosha that fails this match has an exception (parihara). If your astrologer accepts it, the match passes.',
+  care: 'No dosha fails this match. Still, talk over the cautions with an astrologer before deciding.',
+  pass: 'The score is 18 or more, and no dosha stands against the match.',
 };
 
 const sharedStar: Record<SharedStar, (star: string) => string> = {
@@ -327,12 +324,27 @@ export const en = {
     score: (total: string) => `${total} of 36 points`,
     toDiscuss: 'To discuss with an astrologer',
     exceptions: (n: number) => `${plural(n, 'exception')} noted`,
+    lowScore: (total: string) => `The total is ${total} of 36. At least 18 is usually asked for.`,
     websites: (total: string, kootas: string[]) =>
       `Most websites would show ${total} of 36, because they score ${list(kootas)} differently. This report follows B. V. Raman.`,
     websitesSame: 'Most websites would show the same total. This report follows B. V. Raman.',
   },
+  verdict: {
+    title: 'Overall result',
+    /** One of these two is always the big word. */
+    pass: 'Pass',
+    fail: 'Fail',
+    withCare: 'with cautions',
+    effect,
+    advice,
+    unsure: 'This could change if the birth time is 5 minutes off.',
+    how: 'How the result is decided',
+    rule: 'The match fails if the score is below 18, or if there is Nadi, Bhakoot, Gana or Rajju Dosha, or Vedha. '
+      + 'Kuja Dosha, Dasha Sandhi, hostile yonis and enemy rashi lords are cautions and do not fail a match on their own. '
+      + 'Raman says that Kuja Dosha gets more attention than it deserves, and he gives no rule for Dasha Sandhi. '
+      + 'Hostile yonis and enemy lords he does say to avoid, so ask your astrologer about them in particular.',
+  },
   band,
-  summary,
   concern,
   state,
 
@@ -362,7 +374,7 @@ export const en = {
     title: 'Doshas and other checks',
     exceptions: 'Exceptions (parihara)',
     strictNote: 'Exceptions are noted for your astrologer. They do not change the points or remove the dosha.',
-    gradedNote: 'Any exception softens the dosha. Points do not change.',
+    gradedNote: 'Any exception softens the dosha to a caution. Points do not change.',
     ramanNote: 'Raman’s own exceptions cancel the dosha. Points do not change.',
     none: 'None',
     present: 'Present',
@@ -395,6 +407,7 @@ export const en = {
     title: 'Kuja Dosha',
     rule: 'Kuja in the 2nd, 4th, 7th, 8th or 12th house, counted from Lagna, Chandra or Shukra. Raman calls it weakest from Lagna and strongest from Shukra.',
     position: (rashi: string) => `Kuja in ${rashi}`,
+    both: 'Kuja Dosha (both)',
     found: (houses: string[]) => `Kuja is in ${list(houses)}.`,
     common: 'By these rules about 6 in 10 people have it from at least one of the three points.',
     quote: '“…does not deserve that consideration which is now being paid to it.”',
@@ -433,6 +446,8 @@ export const en = {
     steady: 'Nothing important changes.',
     range: (min: string, max: string) => `The total could be anywhere from ${min} to ${max}.`,
     rangeSame: (total: string) => `The total stays ${total}.`,
+    result: (results: string[]) => `The overall result could also be: ${results.join(' / ')}.`,
+    resultSame: 'The overall result stays the same.',
     navamsa: 'The Navamsa Lagna changes about every 13 minutes, so the D9 chart needs an exact birth time.',
   },
   sensitive,

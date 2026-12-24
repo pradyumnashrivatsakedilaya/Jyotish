@@ -8,7 +8,7 @@ import { KootaTable } from './KootaTable.tsx';
 import { ShareDialog } from './ShareDialog.tsx';
 import { SouthIndianChart } from './SouthIndianChart.tsx';
 import { Concerns, Hero } from './Summary.tsx';
-import { date, dayOf, degrees, points, titled } from './format.ts';
+import { date, dayOf, degrees, points, resultText, titled } from './format.ts';
 import { T } from './lang.tsx';
 import type { Report } from './report.ts';
 
@@ -44,12 +44,13 @@ function Charts({ report }: { report: Report }) {
 }
 
 function Accuracy({ report }: { report: Report }) {
-  const { range: { min, max } } = report;
+  const { range: { min, max }, otherResults } = report;
   return (
     <section id="accuracy" aria-labelledby="accuracy-title">
       <h2 id="accuracy-title" tabIndex={-1}><T of={(w) => w.accuracy.title} /></h2>
       <ul>
         <li><T of={(w) => (min === max ? w.accuracy.rangeSame(points(min)) : w.accuracy.range(points(min), points(max)))} /></li>
+        <li><T of={(w) => (otherResults.length ? w.accuracy.result(otherResults.map((r) => resultText(w, r))) : w.accuracy.resultSame)} /></li>
         {WHO.map((who) => {
           const { changes } = report[who].shifts;
           return (
@@ -129,7 +130,7 @@ export function ReportPage({ report, onEdit }: { report: Report; onEdit: () => v
   return (
     <>
       <div class="field-of-turmeric">
-        <Hero report={report} />
+        <Hero report={report} onGo={goTo} />
         <div class="wrap actions">
           <button type="button" class="primary" onClick={() => setSharing(true)}><T of={(w) => w.report.share} /></button>
           <button type="button" onClick={() => print()}><T of={(w) => w.report.print} /></button>
@@ -154,6 +155,11 @@ export function ReportPage({ report, onEdit }: { report: Report; onEdit: () => v
         <Dasha report={report} />
         <Positions report={report} />
         <Accuracy report={report} />
+        <section id="decided" aria-labelledby="decided-title">
+          <h2 id="decided-title" tabIndex={-1}><T of={(w) => w.verdict.how} /></h2>
+          <p><T of={(w) => w.verdict.rule} /></p>
+          <p><T of={(w) => w.doshas[`${report.policy}Note`]} /></p>
+        </section>
         <section class="limits" aria-labelledby="limits-title">
           <h2 id="limits-title"><T of={(w) => w.limits.title} /></h2>
           <p><T of={(w) => w.limits.text} /></p>

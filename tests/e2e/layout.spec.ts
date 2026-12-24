@@ -14,7 +14,7 @@ test('nothing is wider than the screen, down to small phones', async ({ page }) 
         await page.evaluate(() => document.fonts.ready);
         const found = await page.evaluate(() => ({
           page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-          cut: [...document.querySelectorAll('.box, button, th, td, .staircase > div > span')]
+          cut: [...document.querySelectorAll('.box, button, th, td, .staircase > div > span, .verdict p, .verdict dt, .verdict dd')]
             .filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => `${e.className}: ${e.textContent}`),
         }));
         expect(found, `${width}px, ${lang}, ${hash ? 'report' : 'form'}`).toEqual({ page: 0, cut: [] });

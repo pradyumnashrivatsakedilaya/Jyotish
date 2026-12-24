@@ -2,6 +2,7 @@
 import type { LocalTime } from '../engine/time.ts';
 import type { Words } from '../i18n/en.ts';
 import type { Place } from '../places/search.ts';
+import type { Result } from '../rules/verdict.ts';
 import { inWords } from './lang.tsx';
 
 type Day = Pick<LocalTime, 'year' | 'month' | 'day'>;
@@ -11,6 +12,10 @@ export const titled = (title: string, name: string): string => (name ? `${title}
 
 /** Points come in halves. */
 export const points = (n: number): string => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
+/** The overall result in full: Pass, with cautions */
+export const resultText = (w: Words, result: Result): string =>
+  (result === 'care' ? `${w.verdict.pass}, ${w.verdict.withCare}` : w.verdict[result]);
 
 export const date = (w: Words, { year, month, day }: Day): string => `${day} ${w.months[month - 1]} ${year}`;
 

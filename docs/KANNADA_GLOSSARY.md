@@ -227,28 +227,40 @@ To change a text, edit `src/i18n/kn.ts` and run `npm run docs:glossary`.
 | 19 of 36 points | 36ಕ್ಕೆ 19 ಗುಣ | `report.score` |
 | To discuss with an astrologer | ಜ್ಯೋತಿಷಿಗಳೊಂದಿಗೆ ಚರ್ಚಿಸಬೇಕಾದ ವಿಷಯಗಳು | `report.toDiscuss` |
 | 2 exceptions noted | 2 ಪರಿಹಾರ ನಿಯಮಗಳು ಅನ್ವಯಿಸುತ್ತವೆ | `report.exceptions` |
+| The total is 15 of 36. At least 18 is usually asked for. | ಒಟ್ಟು 36ಕ್ಕೆ 15 ಗುಣ. ಸಾಮಾನ್ಯವಾಗಿ ಕನಿಷ್ಠ 18 ಬೇಕು ಎನ್ನುತ್ತಾರೆ. | `report.lowScore` |
 | Most websites would show 20 of 36, because they score Vashya and Tara differently. This report follows B. V. Raman. | ಹೆಚ್ಚಿನ ಜಾಲತಾಣಗಳಲ್ಲಿ 36ಕ್ಕೆ 20 ಗುಣ ಬರುತ್ತದೆ. ಏಕೆಂದರೆ ವಶ್ಯ ಮತ್ತು ತಾರಾ ಕೂಟಕ್ಕೆ ಅವು ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಗುಣ ನೀಡುತ್ತವೆ. ಈ ವರದಿ ಬಿ.ವಿ. ರಾಮನ್ ಅವರ ನಿಯಮಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ. | `report.websites` |
 | Most websites would show the same total. This report follows B. V. Raman. | ಹೆಚ್ಚಿನ ಜಾಲತಾಣಗಳಲ್ಲೂ ಇಷ್ಟೇ ಗುಣ ಬರುತ್ತದೆ. ಈ ವರದಿ ಬಿ.ವಿ. ರಾಮನ್ ಅವರ ನಿಯಮಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ. | `report.websitesSame` |
+| Overall result | ಒಟ್ಟಾರೆ ಫಲಿತಾಂಶ | `verdict.title` |
+| Pass | ಹೊಂದಾಣಿಕೆ ಇದೆ | `verdict.pass` |
+| Fail | ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ | `verdict.fail` |
+| with cautions | ಆದರೆ ಕೆಲವು ವಿಷಯಗಳನ್ನು ಗಮನಿಸಬೇಕು | `verdict.withCare` |
+| Fails the match | ಹೊಂದಾಣಿಕೆಗೆ ಅಡ್ಡಿ | `verdict.effect.fail` |
+| Caution | ಗಮನಿಸಬೇಕು | `verdict.effect.care` |
+| No problem | ತೊಂದರೆ ಇಲ್ಲ | `verdict.effect.pass` |
+| Ask an astrologer before deciding. Raman says that no horoscope should be rejected until it has been examined from every astrological angle. | ನಿರ್ಧರಿಸುವ ಮೊದಲು ಜ್ಯೋತಿಷಿಗಳನ್ನು ಕೇಳಿ. ಎಲ್ಲ ಕೋನಗಳಿಂದ ಪರಿಶೀಲಿಸದೆ ಯಾವ ಜಾತಕವನ್ನೂ ತಿರಸ್ಕರಿಸಬಾರದು ಎನ್ನುತ್ತಾರೆ ರಾಮನ್. | `verdict.advice.fail` |
+| Every dosha that fails this match has an exception (parihara). If your astrologer accepts it, the match passes. | ಅಡ್ಡಿಯಾಗಿರುವ ಪ್ರತಿ ದೋಷಕ್ಕೂ ಪರಿಹಾರ ನಿಯಮವಿದೆ. ಜ್ಯೋತಿಷಿಗಳು ಅದನ್ನು ಒಪ್ಪಿದರೆ ಹೊಂದಾಣಿಕೆ ಇದೆ ಎನ್ನಬಹುದು. | `verdict.advice.excusable` |
+| No dosha fails this match. Still, talk over the cautions with an astrologer before deciding. | ಹೊಂದಾಣಿಕೆಗೆ ಅಡ್ಡಿಯಾಗುವ ದೋಷವಿಲ್ಲ. ಆದರೂ ನಿರ್ಧರಿಸುವ ಮೊದಲು ಈ ವಿಷಯಗಳನ್ನು ಜ್ಯೋತಿಷಿಗಳೊಂದಿಗೆ ಚರ್ಚಿಸಿ. | `verdict.advice.care` |
+| The score is 18 or more, and no dosha stands against the match. | ಗುಣಗಳು 18 ಅಥವಾ ಹೆಚ್ಚು ಇವೆ. ಹೊಂದಾಣಿಕೆಗೆ ಅಡ್ಡಿಯಾಗುವ ದೋಷವಿಲ್ಲ. | `verdict.advice.pass` |
+| This could change if the birth time is 5 minutes off. | ಜನನ ಸಮಯ 5 ನಿಮಿಷ ಹೆಚ್ಚುಕಡಿಮೆಯಾದರೆ ಈ ಫಲಿತಾಂಶ ಬದಲಾಗಬಹುದು. | `verdict.unsure` |
+| How the result is decided | ಫಲಿತಾಂಶ ನಿರ್ಧರಿಸುವ ವಿಧಾನ | `verdict.how` |
+| The match fails if the score is below 18, or if there is Nadi, Bhakoot, Gana or Rajju Dosha, or Vedha. Kuja Dosha, Dasha Sandhi, hostile yonis and enemy rashi lords are cautions and do not fail a match on their own. Raman says that Kuja Dosha gets more attention than it deserves, and he gives no rule for Dasha Sandhi. Hostile yonis and enemy lords he does say to avoid, so ask your astrologer about them in particular. | ಗುಣಗಳು 18ಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ, ಇಲ್ಲವೇ ನಾಡಿ, ಭಕೂಟ, ಗಣ ಅಥವಾ ರಜ್ಜು ದೋಷ ಅಥವಾ ವೇಧ ಇದ್ದರೆ, ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ ಎಂದು ತೋರಿಸಲಾಗುತ್ತದೆ. ಕುಜ ದೋಷ, ದಶಾ ಸಂಧಿ, ಶತ್ರು ಯೋನಿಗಳು ಮತ್ತು ಪರಸ್ಪರ ಶತ್ರುಗಳಾದ ರಾಶಿ ಅಧಿಪತಿಗಳು ಗಮನಿಸಬೇಕಾದ ವಿಷಯಗಳು ಮಾತ್ರ; ಅವು ಹೊಂದಾಣಿಕೆಗೆ ಅಡ್ಡಿಯಲ್ಲ. ಕುಜ ದೋಷಕ್ಕೆ ಈಗ ನೀಡುತ್ತಿರುವಷ್ಟು ಮಹತ್ವ ಬೇಕಾಗಿಲ್ಲ ಎನ್ನುತ್ತಾರೆ ರಾಮನ್; ದಶಾ ಸಂಧಿಗೆ ಅವರು ನಿಯಮ ನೀಡಿಲ್ಲ. ಶತ್ರು ಯೋನಿಗಳನ್ನೂ ಶತ್ರು ಅಧಿಪತಿಗಳನ್ನೂ ತಪ್ಪಿಸಬೇಕು ಎನ್ನುತ್ತಾರೆ; ಆದ್ದರಿಂದ ಅವುಗಳ ಬಗ್ಗೆ ಜ್ಯೋತಿಷಿಗಳನ್ನು ವಿಶೇಷವಾಗಿ ಕೇಳಿ. | `verdict.rule` |
 | Low | ಕಡಿಮೆ | `band.low.word` |
 | below 18 | 18ಕ್ಕಿಂತ ಕಡಿಮೆ | `band.low.range` |
 | Medium | ಮಧ್ಯಮ | `band.medium.word` |
 | 18 or more | 18 ಅಥವಾ ಹೆಚ್ಚು | `band.medium.range` |
 | Good | ಉತ್ತಮ | `band.good.word` |
 | 25 or more | 25 ಅಥವಾ ಹೆಚ್ಚು | `band.good.range` |
-| The kootas match well and no dosha is flagged. | ಕೂಟಗಳು ಚೆನ್ನಾಗಿ ಹೊಂದುತ್ತವೆ. ಯಾವ ದೋಷವೂ ಕಂಡುಬಂದಿಲ್ಲ. | `summary.good.clear` |
-| The kootas match well, but some points need a talk with an astrologer. | ಕೂಟಗಳು ಚೆನ್ನಾಗಿ ಹೊಂದುತ್ತವೆ. ಆದರೂ ಕೆಲವು ವಿಷಯಗಳನ್ನು ಜ್ಯೋತಿಷಿಗಳೊಂದಿಗೆ ಚರ್ಚಿಸುವುದು ಒಳ್ಳೆಯದು. | `summary.good.flagged` |
-| The score is acceptable and no dosha is flagged. | ಗುಣಗಳು ಒಪ್ಪಬಹುದಾದ ಮಟ್ಟದಲ್ಲಿವೆ. ಯಾವ ದೋಷವೂ ಕಂಡುಬಂದಿಲ್ಲ. | `summary.medium.clear` |
-| The score is acceptable, but some points need a talk with an astrologer. | ಗುಣಗಳು ಒಪ್ಪಬಹುದಾದ ಮಟ್ಟದಲ್ಲಿವೆ. ಆದರೂ ಕೆಲವು ವಿಷಯಗಳನ್ನು ಜ್ಯೋತಿಷಿಗಳೊಂದಿಗೆ ಚರ್ಚಿಸುವುದು ಒಳ್ಳೆಯದು. | `summary.medium.flagged` |
-| The score is below 18, the usual minimum. No dosha is flagged. | ಗುಣಗಳು 18ಕ್ಕಿಂತ ಕಡಿಮೆ; ಸಾಮಾನ್ಯವಾಗಿ ಕನಿಷ್ಠ 18 ಬೇಕು ಎನ್ನುತ್ತಾರೆ. ಯಾವ ದೋಷವೂ ಕಂಡುಬಂದಿಲ್ಲ. | `summary.low.clear` |
-| The score is below 18, the usual minimum, and some points need a talk with an astrologer. | ಗುಣಗಳು 18ಕ್ಕಿಂತ ಕಡಿಮೆ; ಸಾಮಾನ್ಯವಾಗಿ ಕನಿಷ್ಠ 18 ಬೇಕು ಎನ್ನುತ್ತಾರೆ. ಕೆಲವು ವಿಷಯಗಳನ್ನು ಜ್ಯೋತಿಷಿಗಳೊಂದಿಗೆ ಚರ್ಚಿಸುವುದು ಒಳ್ಳೆಯದು. | `summary.low.flagged` |
+| Score below 18 | ಗುಣ 18ಕ್ಕಿಂತ ಕಡಿಮೆ | `concern.score` |
 | Nadi Dosha | ನಾಡಿ ದೋಷ | `concern.nadi` |
 | Bhakoot Dosha | ಭಕೂಟ ದೋಷ | `concern.bhakoot` |
 | Gana Dosha | ಗಣ ದೋಷ | `concern.gana` |
 | Rajju Dosha | ರಜ್ಜು ದೋಷ | `concern.rajju` |
 | Vedha | ವೇಧ | `concern.vedha` |
-| Kuja Dosha, bride | ಕುಜ ದೋಷ, ವಧು | `concern.kujaBride` |
-| Kuja Dosha, groom | ಕುಜ ದೋಷ, ವರ | `concern.kujaGroom` |
+| Kuja Dosha (bride) | ಕುಜ ದೋಷ (ವಧು) | `concern.kujaBride` |
+| Kuja Dosha (groom) | ಕುಜ ದೋಷ (ವರ) | `concern.kujaGroom` |
 | Dasha Sandhi | ದಶಾ ಸಂಧಿ | `concern.dashaSandhi` |
+| Yoni | ಯೋನಿ | `concern.yoni` |
+| Graha Maitri | ಗ್ರಹ ಮೈತ್ರಿ | `concern.maitri` |
 | Present | ಇದೆ | `state.active` |
 | Softened | ಭಾಗಶಃ ಪರಿಹಾರ | `state.softened` |
 | Cancelled | ಪರಿಹಾರವಾಗಿದೆ | `state.cancelled` |
@@ -269,6 +281,8 @@ To change a text, edit `src/i18n/kn.ts` and run `npm run docs:glossary`.
 | Nothing important changes. | ಮುಖ್ಯವಾದ ಯಾವುದೂ ಬದಲಾಗುವುದಿಲ್ಲ. | `accuracy.steady` |
 | The total could be anywhere from 19 to 26. | ಒಟ್ಟು ಗುಣ 19ರಿಂದ 26ರವರೆಗೆ ಬದಲಾಗಬಹುದು. | `accuracy.range` |
 | The total stays 19. | ಒಟ್ಟು ಗುಣ 19 ಆಗಿಯೇ ಇರುತ್ತದೆ. | `accuracy.rangeSame` |
+| The overall result could also be: Fail. | ಒಟ್ಟಾರೆ ಫಲಿತಾಂಶ ಹೀಗೂ ಆಗಬಹುದು: ಹೊಂದಾಣಿಕೆ ಇಲ್ಲ. | `accuracy.result` |
+| The overall result stays the same. | ಒಟ್ಟಾರೆ ಫಲಿತಾಂಶ ಬದಲಾಗುವುದಿಲ್ಲ. | `accuracy.resultSame` |
 | The Navamsa Lagna changes about every 13 minutes, so the D9 chart needs an exact birth time. | ನವಾಂಶ ಲಗ್ನ ಸುಮಾರು 13 ನಿಮಿಷಕ್ಕೊಮ್ಮೆ ಬದಲಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ D9 ಕುಂಡಲಿಗೆ ನಿಖರವಾದ ಜನನ ಸಮಯ ಬೇಕು. | `accuracy.navamsa` |
 | Rashi | ರಾಶಿ | `sensitive.rashi` |
 | Nakshatra | ನಕ್ಷತ್ರ | `sensitive.nakshatra` |
@@ -331,13 +345,13 @@ To change a text, edit `src/i18n/kn.ts` and run `npm run docs:glossary`.
 | The two animals are friendly. | ಎರಡು ಯೋನಿಗಳ ನಡುವೆ ಮೈತ್ರಿ ಇದೆ. | `outcome.yoni.friendly` |
 | The two animals are neutral to each other. | ಎರಡೂ ಯೋನಿಗಳು ಪರಸ್ಪರ ಸಮ. | `outcome.yoni.neutral` |
 | The two animals do not get along well. | ಎರಡು ಯೋನಿಗಳಿಗೆ ಅಷ್ಟಾಗಿ ಹೊಂದುವುದಿಲ್ಲ. | `outcome.yoni.unfriendly` |
-| The two animals are natural enemies. | ಎರಡೂ ಯೋನಿಗಳು ಸಹಜ ಶತ್ರುಗಳು. | `outcome.yoni.hostile` |
+| The two animals are natural enemies. Raman says to avoid this. | ಎರಡೂ ಯೋನಿಗಳು ಸಹಜ ಶತ್ರುಗಳು. ಇದನ್ನು ತಪ್ಪಿಸಬೇಕು ಎನ್ನುತ್ತಾರೆ ರಾಮನ್. | `outcome.yoni.hostile` |
 | Both rashis have the same lord. The best match. | ಎರಡೂ ರಾಶಿಗಳಿಗೆ ಒಬ್ಬನೇ ಅಧಿಪತಿ. ಅತ್ಯುತ್ತಮ. | `outcome.maitri.sameLord` |
 | The two lords are friends. The best match. | ಇಬ್ಬರು ಅಧಿಪತಿಗಳೂ ಪರಸ್ಪರ ಮಿತ್ರರು. ಅತ್ಯುತ್ತಮ. | `outcome.maitri.friends` |
 | One lord is a friend, the other neutral. Acceptable. | ಒಬ್ಬ ಅಧಿಪತಿ ಮಿತ್ರ, ಇನ್ನೊಬ್ಬ ಸಮ. ಒಪ್ಪಬಹುದು. | `outcome.maitri.passable` |
 | The two lords are neutral to each other. | ಇಬ್ಬರು ಅಧಿಪತಿಗಳೂ ಪರಸ್ಪರ ಸಮ. | `outcome.maitri.neutral` |
 | One of the lords sees the other as an enemy. | ಅಧಿಪತಿಗಳಲ್ಲಿ ಒಬ್ಬನಿಗೆ ಇನ್ನೊಬ್ಬ ಶತ್ರು. | `outcome.maitri.strained` |
-| The two lords are enemies. | ಇಬ್ಬರು ಅಧಿಪತಿಗಳೂ ಪರಸ್ಪರ ಶತ್ರುಗಳು. | `outcome.maitri.enemies` |
+| The two lords are enemies. Raman says to avoid this. | ಇಬ್ಬರು ಅಧಿಪತಿಗಳೂ ಪರಸ್ಪರ ಶತ್ರುಗಳು. ಇದನ್ನು ತಪ್ಪಿಸಬೇಕು ಎನ್ನುತ್ತಾರೆ ರಾಮನ್. | `outcome.maitri.enemies` |
 | Both have the same gana. The best match. | ಇಬ್ಬರದೂ ಒಂದೇ ಗಣ. ಅತ್ಯುತ್ತಮ. | `outcome.gana.same` |
 | Deva and Manushya ganas go well together. | ದೇವ ಗಣ ಮತ್ತು ಮನುಷ್ಯ ಗಣ ಚೆನ್ನಾಗಿ ಹೊಂದುತ್ತವೆ. | `outcome.gana.compatible` |
 | Only the groom has Rakshasa gana. The points are low, but Raman finds it acceptable. | ವರನದು ಮಾತ್ರ ರಾಕ್ಷಸ ಗಣ. ಗುಣ ಕಡಿಮೆಯಾದರೂ ಇದನ್ನು ಒಪ್ಪಬಹುದು ಎನ್ನುತ್ತಾರೆ ರಾಮನ್. | `outcome.gana.rakshasaGroom` |
@@ -359,7 +373,7 @@ To change a text, edit `src/i18n/kn.ts` and run `npm run docs:glossary`.
 | Doshas and other checks | ದೋಷಗಳು ಮತ್ತು ಇತರ ಪರಿಶೀಲನೆ | `doshas.title` |
 | Exceptions (parihara) | ಪರಿಹಾರ ನಿಯಮಗಳು | `doshas.exceptions` |
 | Exceptions are noted for your astrologer. They do not change the points or remove the dosha. | ಪರಿಹಾರ ನಿಯಮಗಳನ್ನು ಜ್ಯೋತಿಷಿಗಳ ಗಮನಕ್ಕಾಗಿ ನೀಡಲಾಗಿದೆ. ಅವುಗಳಿಂದ ಗುಣಗಳು ಬದಲಾಗುವುದಿಲ್ಲ, ದೋಷವನ್ನೂ ತೆಗೆದಿಲ್ಲ. | `doshas.strictNote` |
-| Any exception softens the dosha. Points do not change. | ಯಾವುದೇ ಪರಿಹಾರ ನಿಯಮ ಅನ್ವಯಿಸಿದರೆ ದೋಷ ಭಾಗಶಃ ಪರಿಹಾರ. ಗುಣಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. | `doshas.gradedNote` |
+| Any exception softens the dosha to a caution. Points do not change. | ಯಾವುದೇ ಪರಿಹಾರ ನಿಯಮ ಅನ್ವಯಿಸಿದರೆ ದೋಷ ಭಾಗಶಃ ಪರಿಹಾರ; ಆಗ ಅದನ್ನು ಗಮನಿಸಿದರೆ ಸಾಕು. ಗುಣಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. | `doshas.gradedNote` |
 | Raman’s own exceptions cancel the dosha. Points do not change. | ರಾಮನ್ ನೀಡಿದ ಪರಿಹಾರ ನಿಯಮ ಅನ್ವಯಿಸಿದರೆ ದೋಷ ಪರಿಹಾರ. ಗುಣಗಳು ಬದಲಾಗುವುದಿಲ್ಲ. | `doshas.ramanNote` |
 | None | ಇಲ್ಲ | `doshas.none` |
 | Present | ಇದೆ | `doshas.present` |
@@ -421,6 +435,7 @@ To change a text, edit `src/i18n/kn.ts` and run `npm run docs:glossary`.
 | Kuja Dosha | ಕುಜ ದೋಷ | `kuja.title` |
 | Kuja in the 2nd, 4th, 7th, 8th or 12th house, counted from Lagna, Chandra or Shukra. Raman calls it weakest from Lagna and strongest from Shukra. | ಲಗ್ನ, ಚಂದ್ರ ಅಥವಾ ಶುಕ್ರನಿಂದ ಎಣಿಸಿದಾಗ ಕುಜನು 2, 4, 7, 8 ಅಥವಾ 12ನೇ ಮನೆಯಲ್ಲಿದ್ದರೆ ಕುಜ ದೋಷ. ಲಗ್ನದಿಂದ ಬಂದರೆ ದುರ್ಬಲ, ಶುಕ್ರನಿಂದ ಬಂದರೆ ಪ್ರಬಲ ಎನ್ನುತ್ತಾರೆ ರಾಮನ್. | `kuja.rule` |
 | Kuja in Meena | ಕುಜ ಮೀನ ರಾಶಿಯಲ್ಲಿ | `kuja.position` |
+| Kuja Dosha (both) | ಕುಜ ದೋಷ (ಇಬ್ಬರಿಗೂ) | `kuja.both` |
 | Kuja is in the 7th house from Chandra and the 2nd house from Shukra. | ಕುಜನು ಚಂದ್ರನಿಂದ 7ನೇ ಮನೆ ಮತ್ತು ಶುಕ್ರನಿಂದ 2ನೇ ಮನೆಯಲ್ಲಿದ್ದಾನೆ. | `kuja.found` |
 | By these rules about 6 in 10 people have it from at least one of the three points. | ಈ ನಿಯಮಗಳ ಪ್ರಕಾರ ಸುಮಾರು 10ರಲ್ಲಿ 6 ಜನರಿಗೆ ಈ ಮೂರರಲ್ಲಿ ಒಂದರಿಂದಾದರೂ ಕುಜ ದೋಷ ಬರುತ್ತದೆ. | `kuja.common` |
 | “…does not deserve that consideration which is now being paid to it.” | “ಇದಕ್ಕೆ ಈಗ ನೀಡುತ್ತಿರುವಷ್ಟು ಮಹತ್ವ ಬೇಕಾಗಿಲ್ಲ.” | `kuja.quote` |

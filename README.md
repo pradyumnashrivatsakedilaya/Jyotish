@@ -21,6 +21,7 @@ Needs Node.js (built and tested with version 26).
 | What | Where | Then |
 |---|---|---|
 | How exceptions count | `DEFAULT_POLICY` in `src/rules/parihara.ts`: `strict`, `graded` or `raman` | |
+| Which checks fail a match and which only caution | `CARE_ONLY` in `src/rules/verdict.ts` | Update `docs/RULES.md` and the text `verdict.rule` in both languages |
 | Kannada or English wording | `src/i18n/kn.ts`, `src/i18n/en.ts` | `npm run docs:glossary` |
 | A rule or a table | `src/rules/` | Update `docs/RULES.md` |
 | The name or position of a town | `scripts/places-fixes.json` | `npm run data:places` |

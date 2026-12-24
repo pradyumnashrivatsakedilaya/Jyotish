@@ -14,10 +14,11 @@ test('the sample couple, typed in, gives the published result', async ({ page })
 
   await expectScore(page, '19');
   await setLanguage(page, 'en');
+  await expect(page.locator('.result')).toHaveText('Fail');
   await expect(page.locator('.websites')).toContainText('Most websites would show 20 of 36');
   const given = page.locator('.kootas tbody .number');
   await expect(given).toHaveText(['1/1', '2/2', '0/3', '2/4', '5/5', '1/6', '0/7', '8/8']);
-  await expect(page.locator('.concerns li button')).toHaveText(['Bhakoot Dosha', 'Rajju Dosha', 'Kuja Dosha, groom']);
+  await expect(page.locator('.concerns li button')).toHaveText(['Bhakoot Dosha', 'Rajju Dosha', 'Kuja Dosha (groom)']);
   await expect(page.locator('.kuja tbody tr').nth(2)).toContainText('Kuja Dosha (2nd house)');
   await expect(page.locator('.checks')).toContainText('The groom’s star is the 10th from the bride’s.');
   await expect(page.locator('.policy')).toHaveCount(0);
@@ -123,6 +124,8 @@ test('typing 07 asks for morning or evening, typing 19 does not', async ({ page 
   await page.locator('#bride-minute').fill('30');
   await expect(chosen).toHaveCount(0);
   await submit(page);
+  // The cursor goes to the first problem a moment later. Typing before that would end up there.
+  await expect(page.locator('#bride-day')).toBeFocused();
   await expect(error).toHaveText('AM, PM ಅಥವಾ 24 ಗಂಟೆ ಆಯ್ಕೆ ಮಾಡಿ.');
   await hour.fill('');
   await hour.pressSequentially('19');
@@ -142,6 +145,7 @@ test('coordinates: asked for only after trying to go on, and only the wrong one 
   await page.locator('#bride-name').focus();
   await expect(error).toBeHidden();
   await submit(page);
+  await expect(page.locator('#bride-day')).toBeFocused();
   await expect(error).toHaveText('Enter the latitude and longitude.');
   await latitude.fill('95');
   await longitude.fill('76.64');

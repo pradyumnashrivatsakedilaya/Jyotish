@@ -69,7 +69,7 @@ Points never change. What an exception does depends on one setting, `PariharaPol
 | Policy | Effect |
 |---|---|
 | `strict` (published app) | The dosha stays flagged; exceptions are shown as notes |
-| `graded` | Any exception softens the dosha |
+| `graded` | Any exception softens the dosha to a caution |
 | `raman` | Raman's exceptions cancel it; rules only websites use do not |
 
 | Check | Exception applies when | Source |
@@ -101,14 +101,45 @@ flags two that fall within 6 months of each other. Within 12 months
 ([reported as Kerala practice](https://parasakthifamily.org/2018/09/09/dasa-porutham-marriage-matching-guide/))
 gets a lighter note.
 
-Named junctions: Kuja–Rahu and Rahu–Brihaspati are documented. **Shukra–Aditya still needs confirmation.**
+Three junctions have names of their own:
+[Kuja–Rahu](https://www.harivara.com/services/shanti-homalu/kuja-rahu-sandhi-shanti/),
+[Rahu–Brihaspati](https://www.harivara.com/services/kannada-parihara/rahu-brihaspati-sandhi-shanti-kannada) and
+[Shukra–Aditya](https://www.harivara.com/services/kannada-parihara/shukra-aditya-sandhi-shanti-kannada).
+Puja services in Karnataka offer a shanti for each. Most sources found treat Dasha Sandhi as a caution, not
+as a reason to refuse a match. Nearly all of them are commercial websites.
 
 ## Overall result
 
-Below 18 low, 18 to 24½ medium, 25 and above good. Raman mentions a "requisite number of units"
-(p. 71) but gives no figure in the pages that can be read; 18 is the common convention.
+The report opens with **Pass**, **Pass, with cautions** or **Fail**. One failing check is enough for a fail.
 
-He places longevity and the strength of the 7th and 8th houses before the kootas (pp. 71, 186). The app
+| Check | Effect | What Raman says |
+|---|---|---|
+| Score below 18 | Fails | Mentions a "requisite number of units" (p. 71), but no figure in the pages that can be read. 18 is the common convention. |
+| Nadi Dosha | Fails | This is "the most important and at the same time the most significant Kuta" (p. 91) |
+| Bhakoot Dosha | Fails | If his rashi is the 2nd from hers, "very evil results will flow"; the 3rd to 6th are bad too (pp. 84–85) |
+| Gana Dosha (Rakshasa bride) | Fails | She "should not be married to a boy belonging to Manushya or Deva Gana" (p. 186) |
+| Rajju Dosha | Fails | The two stars "should not fall in the same rajju" (p. 89) |
+| Vedha | Fails | Between two such stars "no marriage should be brought about" (p. 90) |
+| Kuja Dosha | Caution | The fear of it prevents "marriages otherwise very eligible" (p. 98) |
+| Dasha Sandhi within 6 months | Caution | No rule |
+| Hostile yonis | Caution | "the marriage must be avoided under all risks" (p. 83) |
+| Rashi lords who are both enemies | Caution | "the alliance must be avoided" (p. 87) |
+
+- **Hostile yonis and enemy lords:** by Raman's words alone these would fail a match. They are cautions here
+  because they are scored kootas, not doshas, and already cost points. The report repeats what he says and
+  tells the family to ask about them in particular.
+- **To change what fails:** `CARE_ONLY` in `src/rules/verdict.ts` lists the checks that only caution.
+- **Exceptions:** with `strict` they do not change the result, but if every failing dosha has one, the report
+  says so. With `graded` a softened dosha becomes a caution. With `raman` a cancelled dosha no longer counts.
+  A score below 18 has no exception.
+- **Birth time:** the report says so if 5 minutes more or less would change the result.
+- **Not a final word:** Raman calls it "highly defective and dangerous" to reject horoscopes only because some
+  kootas do not agree (p. 71), and "no horoscope should be rejected unless it has been examined from all
+  astrological angles" (p. 187). Every fail therefore tells the family to ask an astrologer first.
+
+The score has its own word: below 18 low, 18 to 24½ medium, 25 and above good.
+
+Raman places longevity and the strength of the 7th and 8th houses before the kootas (pp. 71, 186). The app
 does not judge those, and the report says so.
 
 ## The line "Most websites would show X/36"
@@ -139,5 +170,7 @@ Over all 11,664 pairs of padas the two methods land on opposite sides of 18 in 2
 ## Tables where sources differ
 
 - **Yoni:** Horse–Deer is 1 or 3 and Lion–Buffalo 1 or 2, depending on the source. The app uses 3 and 1.
+- **Hostile yonis:** Raman's list has monkey and cat (p. 84). The three published tables have monkey and sheep
+  instead, and the app follows them. The other six pairs are the same (he says hare for deer).
 - **Gana:** Saravali, OnlineJyotish and PyJHora print the table with bride and groom exchanged. The app
   follows Raman's direction, which Prokerala also uses.
